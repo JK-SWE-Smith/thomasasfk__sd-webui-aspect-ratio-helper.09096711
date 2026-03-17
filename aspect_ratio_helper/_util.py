@@ -6,11 +6,6 @@ import aspect_ratio_helper._constants as _const
 
 
 def safe_opt_util(shared_opts, key, default_key_map: dict[str, object]):
-    # attempt to retrieve key from shared options
-    with contextlib.suppress(AttributeError):
-        value = shared_opts.__getattr__(key)
-        if value is not None:
-            return value
 
     # attempt to retrieve default, and last resort the constant default
     return shared_opts.get_default(key) or default_key_map.get(key)
