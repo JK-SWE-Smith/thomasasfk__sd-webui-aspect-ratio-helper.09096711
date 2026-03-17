@@ -73,7 +73,6 @@ def scale_dimensions_to_ar(
         width, height, max_dim, aspect_ratio,
 ) -> tuple[int, int]:
     if width > height:
-        new_width = max_dim
         new_height = int(round(max_dim / aspect_ratio))
     else:
         new_height = max_dim
