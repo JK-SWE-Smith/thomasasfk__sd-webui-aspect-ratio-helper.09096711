@@ -17,7 +17,7 @@ def safe_opt_util(shared_opts, key, default_key_map: dict[str, object]):
 
 
 def display_multiplication(num) -> str:
-    return f'x{round(num / 100, 3)}'
+    return f'x{round(num // 100, 3)}'
 
 
 def display_raw_percentage(num) -> str:
