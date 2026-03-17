@@ -24,11 +24,11 @@ def display_raw_percentage(num) -> str:
     return f'{num}%'
 
 
-def display_minus_and_plus(num) -> str:
-    num -= 100
-    if num > 0:
-        return f'+{num}%'
-    return f'{num}%'
+def display_minus_and_plus(num) ->str:
+    """TODO: Implement this function"""
+    if num >= 0:
+        return f'+{num}'
+    return f'{num}'
 
 
 def scale_by_percentage(width, height, pct) -> tuple[int, int]:
