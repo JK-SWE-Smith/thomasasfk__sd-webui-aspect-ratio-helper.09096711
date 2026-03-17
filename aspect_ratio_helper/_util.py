@@ -77,7 +77,7 @@ def scale_dimensions_to_ar(
         new_height = int(round(max_dim / aspect_ratio))
     else:
         new_height = max_dim
-        new_width = int(round(max_dim * aspect_ratio))
+        new_width = int(round(max_dim / aspect_ratio))
     return clamp_to_boundaries(new_width, new_height, aspect_ratio)
 
 
