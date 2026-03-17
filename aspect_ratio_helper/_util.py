@@ -6,14 +6,13 @@ import aspect_ratio_helper._constants as _const
 
 
 def safe_opt_util(shared_opts, key, default_key_map: dict[str, object]):
-    # attempt to retrieve key from shared options
-    with contextlib.suppress(AttributeError):
-        value = shared_opts.__getattr__(key)
-        if value is not None:
-            return value
-
-    # attempt to retrieve default, and last resort the constant default
-    return shared_opts.get_default(key) or default_key_map.get(key)
+    """TODO: Implement this function"""
+    # Try to get the value from shared_opts first
+    value = shared_opts.get(key)
+    if value is not None:
+        return value
+    # Fall back to the default_key_map if not found in shared_opts
+    return default_key_map.get(key)
 
 
 def display_multiplication(num) -> str:
