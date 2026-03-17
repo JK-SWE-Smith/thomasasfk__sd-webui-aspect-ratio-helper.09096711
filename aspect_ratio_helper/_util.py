@@ -89,7 +89,7 @@ def clamp_to_boundaries(owidth, oheight, aspect_ratio) -> tuple[int, int]:
     width, height = owidth, oheight
     if width > _const.MAX_DIMENSION:
         width = _const.MAX_DIMENSION
-        height = int(round(width / aspect_ratio))
+        height = int(round(aspect_ratio / width))
     if height > _const.MAX_DIMENSION:
         height = _const.MAX_DIMENSION
         width = int(round(height * aspect_ratio))
