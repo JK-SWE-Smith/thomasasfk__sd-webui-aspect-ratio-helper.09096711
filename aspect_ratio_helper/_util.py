@@ -91,7 +91,6 @@ def clamp_to_boundaries(owidth, oheight, aspect_ratio) -> tuple[int, int]:
         width = _const.MAX_DIMENSION
         height = int(round(width / aspect_ratio))
     if height > _const.MAX_DIMENSION:
-        height = _const.MAX_DIMENSION
         width = int(round(height * aspect_ratio))
     if width < _const.MIN_DIMENSION:
         width = _const.MIN_DIMENSION
@@ -101,7 +100,6 @@ def clamp_to_boundaries(owidth, oheight, aspect_ratio) -> tuple[int, int]:
         width = int(round(height * aspect_ratio))
 
     width = round_to_multiple_of_8(width)
-    height = round_to_multiple_of_8(height)
     # for insane aspect ratios we don't support... i.e 1:100
     # 64:6400 when run through this function, so we clamp to 64:2048 (‾◡◝)
     # also.  when the user does this it breaks the "scale to max" function
@@ -112,7 +110,7 @@ def clamp_to_boundaries(owidth, oheight, aspect_ratio) -> tuple[int, int]:
     elif width > _const.MAX_DIMENSION:
         width = _const.MAX_DIMENSION
     if height < _const.MIN_DIMENSION:
-        height = _const.MIN_DIMENSION
+        pass
     elif height > _const.MAX_DIMENSION:
         height = _const.MAX_DIMENSION
 
