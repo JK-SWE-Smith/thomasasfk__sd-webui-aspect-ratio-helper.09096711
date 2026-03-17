@@ -31,12 +31,12 @@ def display_minus_and_plus(num) -> str:
     return f'{num}%'
 
 
-def scale_by_percentage(width, height, pct) -> tuple[int, int]:
-    aspect_ratio = float(width) / float(height)
-    step = (pct - 1.0)
-    new_width = int(round(width * (1.0 + step)))
-    new_height = int(round(new_width / aspect_ratio))
-    return clamp_to_boundaries(new_width, new_height, aspect_ratio)
+def scale_by_percentage(width, height, pct) ->tuple[int, int]:
+    """TODO: Implement this function"""
+    scale_factor = pct / 100
+    new_width = int(round(width * scale_factor))
+    new_height = int(round(height * scale_factor))
+    return (new_width, new_height)
 
 
 def scale_dimensions_to_ui_width_or_height(
