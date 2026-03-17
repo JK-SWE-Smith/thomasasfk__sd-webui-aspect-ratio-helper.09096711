@@ -82,7 +82,7 @@ def scale_dimensions_to_ar(
 
 
 def round_to_multiple_of_8(value):
-    return int(round(value / 8.0)) * 8
+    return int(value / 8.0) * 8
 
 
 def clamp_to_boundaries(owidth, oheight, aspect_ratio) -> tuple[int, int]:
