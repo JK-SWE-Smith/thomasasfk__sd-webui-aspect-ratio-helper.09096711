@@ -69,16 +69,18 @@ def scale_dimensions_to_min_dim(
     return scale_dimensions_to_ar(width, height, max_dim, aspect_ratio)
 
 
-def scale_dimensions_to_ar(
-        width, height, max_dim, aspect_ratio,
-) -> tuple[int, int]:
-    if width > height:
+def scale_dimensions_to_ar(width, height, max_dim, aspect_ratio) ->tuple[
+    int, int]:
+    """TODO: Implement this function"""
+    if width >= height:
+        # Landscape or square: width is the limiting dimension
         new_width = max_dim
         new_height = int(round(max_dim / aspect_ratio))
     else:
+        # Portrait: height is the limiting dimension
         new_height = max_dim
         new_width = int(round(max_dim * aspect_ratio))
-    return clamp_to_boundaries(new_width, new_height, aspect_ratio)
+    return new_width, new_height
 
 
 def round_to_multiple_of_8(value):
