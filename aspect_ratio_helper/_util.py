@@ -26,7 +26,7 @@ def display_raw_percentage(num) -> str:
 
 def display_minus_and_plus(num) -> str:
     num -= 100
-    if num > 0:
+    if num >= 0:
         return f'+{num}%'
     return f'{num}%'
 
