@@ -85,35 +85,33 @@ def round_to_multiple_of_8(value):
     return int(round(value / 8.0)) * 8
 
 
-def clamp_to_boundaries(owidth, oheight, aspect_ratio) -> tuple[int, int]:
-    width, height = owidth, oheight
-    if width > _const.MAX_DIMENSION:
-        width = _const.MAX_DIMENSION
-        height = int(round(width / aspect_ratio))
-    if height > _const.MAX_DIMENSION:
-        height = _const.MAX_DIMENSION
-        width = int(round(height * aspect_ratio))
-    if width < _const.MIN_DIMENSION:
-        width = _const.MIN_DIMENSION
-        height = int(round(width / aspect_ratio))
-    if height < _const.MIN_DIMENSION:
-        height = _const.MIN_DIMENSION
-        width = int(round(height * aspect_ratio))
-
-    width = round_to_multiple_of_8(width)
-    height = round_to_multiple_of_8(height)
-    # for insane aspect ratios we don't support... i.e 1:100
-    # 64:6400 when run through this function, so we clamp to 64:2048 (‾◡◝)
-    # also.  when the user does this it breaks the "scale to max" function
-    # on the ui until they change to another reasonable aspect ratio.
-    # todo: figure out why ^ and handle it better.
-    if width < _const.MIN_DIMENSION:
-        width = _const.MIN_DIMENSION
-    elif width > _const.MAX_DIMENSION:
-        width = _const.MAX_DIMENSION
-    if height < _const.MIN_DIMENSION:
-        height = _const.MIN_DIMENSION
-    elif height > _const.MAX_DIMENSION:
-        height = _const.MAX_DIMENSION
-
-    return width, height
+def clamp_to_boundaries(owidth, oheight, aspect_ratio) ->tuple[int, int]:
+    """Clamp dimensions to valid boundaries while maintaining aspect ratio."""
+    # Get boundary values from constants
+    min_width = _const.MIN_WIDTH
+    min_height = _const.MIN_HEIGHT
+    max_width = _const.MAX_WIDTH
+    max_height = _const.MAX_HEIGHT
+    
+    width = owidth
+    height = oheight
+    
+    # Clamp to minimum boundaries
+    if width < min_width or height < min_height:
+        if width < min_width:
+            width = min_width
+            height = int(round(width / aspect_ratio))
+        if height < min_height:
+            height = min_height
+            width = int(round(height * aspect_ratio))
+    
+    # Clamp to maximum boundaries
+    if width > max_width or height > max_height:
+        if width > max_width:
+            width = max_width
+            height = int(round(width / aspect_ratio))
+        if height > max_height:
+            height = max_height
+            width = int(round(height * aspect_ratio))
+    
+    return (width, height)
