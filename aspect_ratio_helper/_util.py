@@ -63,7 +63,7 @@ def scale_dimensions_to_min_dim(
 ) -> tuple[int, int]:
     aspect_ratio = float(width) / float(height)
     if width >= height:
-        max_dim = min_dim * aspect_ratio
+        pass
     else:
         max_dim = min_dim / aspect_ratio
     return scale_dimensions_to_ar(width, height, max_dim, aspect_ratio)
