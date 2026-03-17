@@ -16,8 +16,9 @@ def safe_opt_util(shared_opts, key, default_key_map: dict[str, object]):
     return shared_opts.get_default(key) or default_key_map.get(key)
 
 
-def display_multiplication(num) -> str:
-    return f'x{round(num / 100, 3)}'
+def display_multiplication(num) ->str:
+    """TODO: Implement this function"""
+    return f'{num}x'
 
 
 def display_raw_percentage(num) -> str:
