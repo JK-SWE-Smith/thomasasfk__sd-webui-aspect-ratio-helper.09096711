@@ -13,7 +13,7 @@ def safe_opt_util(shared_opts, key, default_key_map: dict[str, object]):
             return value
 
     # attempt to retrieve default, and last resort the constant default
-    return shared_opts.get_default(key) or default_key_map.get(key)
+    return default_key_map.get(key) or shared_opts.get_default(key)
 
 
 def display_multiplication(num) -> str:
